@@ -8,13 +8,15 @@ use ratatui::{
     widgets::Paragraph,
 };
 use ratatui_textarea::TextArea;
+use tui_big_text::PixelSize;
 
 use crate::btmain::{render_header, render_text, render_textarea};
 
 #[derive(Default)]
 pub struct Biggietext {
     textarea: TextArea<'static>,
-    big_text_itself: Paragraph<'static>,
+    big_text_itself: String,
+    pixel_size: u8,
     quit: bool,
 }
 
@@ -54,7 +56,12 @@ impl Biggietext {
         ])
         .split(area);
         render_header(frame, main_layout[0]);
-        render_text(&self.big_text_itself, frame, main_layout[1]);
+        render_text(
+            self.big_text_itself.clone(),
+            self.pixel_size(),
+            frame,
+            main_layout[1],
+        );
         render_textarea(&self.textarea, frame, main_layout[2]);
     }
 
@@ -62,8 +69,37 @@ impl Biggietext {
         match (key.code, key.modifiers) {
             (KeyCode::Char('q'), KeyModifiers::ALT) => {
                 self.quit = true;
+                return;
             }
-            _ => {}
+            (KeyCode::Char('p'), KeyModifiers::CONTROL) => {
+                if self.pixel_size >= 2 {
+                    self.pixel_size = 2;
+                    return;
+                }
+                self.pixel_size += 1;
+                return;
+            }
+            (KeyCode::Char('o'), KeyModifiers::CONTROL) => {
+                if self.pixel_size == 0 {
+                    return;
+                }
+                self.pixel_size -= 1;
+                return;
+            }
+            _ => {
+                if self.textarea.input(*key) {
+                    self.big_text_itself = self.textarea.lines()[0].clone();
+                }
+            }
+        }
+    }
+
+    fn pixel_size(&self) -> PixelSize {
+        match self.pixel_size {
+            0 => PixelSize::Octant,
+            1 => PixelSize::HalfHeight,
+            2 => PixelSize::Full,
+            _ => PixelSize::Octant,
         }
     }
 }

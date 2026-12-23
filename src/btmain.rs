@@ -1,9 +1,11 @@
 use ratatui::{
     Frame,
     layout::{Constraint, Layout, Rect},
+    text::Line,
     widgets::Paragraph,
 };
 use ratatui_textarea::TextArea;
+use tui_big_text::{BigText, PixelSize};
 
 pub fn render_header(frame: &mut Frame, area: Rect) {
     frame.render_widget(
@@ -12,8 +14,18 @@ pub fn render_header(frame: &mut Frame, area: Rect) {
     );
 }
 
-pub fn render_text(par: &Paragraph, frame: &mut Frame, area: Rect) {
-    frame.render_widget(par, area);
+pub fn render_text(par: String, pixel_size: PixelSize, frame: &mut Frame, area: Rect) {
+    if par.trim().is_empty() {
+        return;
+    }
+    frame.render_widget(
+        BigText::builder()
+            .centered()
+            .pixel_size(pixel_size)
+            .lines(vec![Line::from(par)])
+            .build(),
+        area,
+    );
 }
 
 pub fn render_textarea(textarea: &TextArea, frame: &mut Frame, area: Rect) {
