@@ -9,7 +9,7 @@ use ratatui::{
 };
 use ratatui_textarea::TextArea;
 
-use crate::btmain::render_header;
+use crate::btmain::{render_header, render_text, render_textarea};
 
 #[derive(Default)]
 pub struct Biggietext {
@@ -54,6 +54,8 @@ impl Biggietext {
         ])
         .split(area);
         render_header(frame, main_layout[0]);
+        render_text(&self.big_text_itself, frame, main_layout[1]);
+        render_textarea(&self.textarea, frame, main_layout[2]);
     }
 
     fn handle_keys(&mut self, key: &KeyEvent) {
