@@ -17,3 +17,7 @@ cargo install --git https://codeberg.org/maero/biggietext --locked
 ```
 
 ## Usage.
+No arguments needed. Just type something and it'll show up at the top of the terminal. Press Ctrl+P to increase size (though it's at max size by default), Ctrl+O to decrease size.
+
+## License.
+GPL-3.0 only. Read more in [the license file](https://codeberg.org/maero/biggietext/src/branch/main/LICENSE.md).
