@@ -86,6 +86,7 @@ impl Biggietext {
                 self.pixel_size -= 1;
                 return;
             }
+            (KeyCode::Enter, _) | (KeyCode::Char('m'), KeyModifiers::CONTROL) => return,
             _ => {
                 if self.textarea.input(*key) {
                     self.big_text_itself = self.textarea.lines()[0].clone();

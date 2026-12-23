@@ -2,7 +2,6 @@ use ratatui::{
     Frame,
     layout::{Constraint, Layout, Rect},
     style::Stylize,
-    text::Line,
     widgets::Paragraph,
 };
 use ratatui_textarea::TextArea;
