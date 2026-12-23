@@ -94,12 +94,12 @@ impl Biggietext {
         }
     }
 
-    fn pixel_size(&self) -> PixelSize {
+    fn pixel_size(&self) -> (PixelSize, u16) {
         match self.pixel_size {
-            0 => PixelSize::Octant,
-            1 => PixelSize::HalfHeight,
-            2 => PixelSize::Full,
-            _ => PixelSize::Octant,
+            0 => (PixelSize::Octant, 4),
+            1 => (PixelSize::HalfHeight, 8),
+            2 => (PixelSize::Full, 8),
+            _ => (PixelSize::Octant, 2),
         }
     }
 }
