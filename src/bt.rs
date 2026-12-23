@@ -12,12 +12,22 @@ use tui_big_text::PixelSize;
 
 use crate::btmain::{render_header, render_text, render_textarea};
 
-#[derive(Default)]
 pub struct Biggietext {
     textarea: TextArea<'static>,
     big_text_itself: String,
     pixel_size: u8,
     quit: bool,
+}
+
+impl Default for Biggietext {
+    fn default() -> Self {
+        Self {
+            textarea: TextArea::default(),
+            big_text_itself: String::from("Type some text..."),
+            pixel_size: 2,
+            quit: false,
+        }
+    }
 }
 
 impl Biggietext {
