@@ -34,7 +34,7 @@ pub fn render_text(par: String, pixel_size: (PixelSize, u16, u16), frame: &mut F
                     .collect::<Vec<_>>(),
             )
             .build(),
-        area,
+        area.centered_vertically(Constraint::Length(pixel_size.2 * wrapped_text.len() as u16)),
     );
 }
 
