@@ -17,7 +17,7 @@ pub fn render_header(frame: &mut Frame, area: Rect) {
     frame.render_widget(Paragraph::new("maero.surge.sh").right_aligned(), layout[1]);
 }
 
-pub fn render_text(par: String, pixel_size: (PixelSize, u16), frame: &mut Frame, area: Rect) {
+pub fn render_text(par: String, pixel_size: (PixelSize, u16, u16), frame: &mut Frame, area: Rect) {
     if par.trim().is_empty() {
         return;
     }
