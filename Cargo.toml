@@ -1,12 +1,12 @@
 [package]
 name = "biggietext"
 version = "0.1.1"
-authors = ["MaeroMono"]
+authors = ["MEZDOOM"]
 edition = "2024"
 license = "GPL-3.0"
 description = "Small utility to show typed text at a big size."
-repository = "https://codeberg.org/maero/biggietext"
-homepage = "https://maero.surge.sh/projects/biggietext/"
+repository = "https://codeberg.org/mezdoom/biggietext"
+homepage = "https://mezdoom.surge.sh/projects/biggietext/"
 readme = "README.md"
 keywords = ["tui", "text"]
 categories = ["command-line-interface", "command-line-utilities"]
